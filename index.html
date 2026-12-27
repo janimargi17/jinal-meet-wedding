@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jinal & Meet | Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff8f6;
+    color: #68444b;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --pink: #d78b9f;
+    --darkpink: #9d536b;
+    --gold: #bd9857;
+    --cream: #fff8f6;
+}
+
+/* Opening curtain */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #8d4058;
+    transition: opacity 1.5s ease, visibility 1.5s;
+}
+
+.curtain {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        #a94f6b 0px,
+        #c36a83 18px,
+        #9b4561 35px
+      );
+    box-shadow: inset 0 0 35px #63283e;
+    transition: transform 2s ease-in-out;
+}
+
+.left {
+    left: 0;
+}
+
+.right {
+    right: 0;
+}
+
+.opening-content {
+    z-index: 2;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.opening-content h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 10vw, 85px);
+    color: #ffe9cf;
+}
+
+.opening-content p {
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin: 15px;
+}
+
+.opening-content button {
+    margin-top: 25px;
+    background: #f5dfc4;
+    border: none;
+    color: #87465a;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-family: 'Poppins';
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+#opening.open .left {
+    transform: translateX(-100%);
+}
+
+#opening.open .right {
+    transform: translateX(100%);
+}
+
+#opening.open {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Main invitation */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    background:
+      linear-gradient(#fff8f6d9, #fff8f6d9),
+      url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85')
+      center/cover;
+}
+
+.hero-content {
+    border: 1px solid var(--gold);
+    outline: 5px double #bd985766;
+    outline-offset: 8px;
+    padding: 65px 25px;
+    max-width: 650px;
+    width: 100%;
+    background: #fffaf5e8;
+}
+
+.small-heading {
+    letter-spacing: 5px;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 13vw, 105px);
+    font-weight: normal;
+    color: var(--darkpink);
+    margin: 25px 0;
+}
+
+.ampersand {
+    color: var(--gold);
+    font-size: 45px;
+}
+
+.hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+.date {
+    margin-top: 30px;
+    color: var(--darkpink);
+    letter-spacing: 4px;
+    font-size: 15px;
+}
+
+.decor {
+    color: var(--gold);
+    font-size: 25px;
+    margin: 20px;
+}
+
+/* Common sections */
+
+section {
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: var(--darkpink);
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.invitation {
+    background: #f8e9e9;
+}
+
+.invitation p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* Event cards */
+
+.events {
+    background: #fff8f6;
+}
+
+.event-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    max-width: 1050px;
+    margin: 40px auto 0;
+    gap: 22px;
+}
+
+.event-card {
+    padding: 35px 20px;
+    border: 1px solid #e6c8c5;
+    background: #fffdf9;
+    transition: .4s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px #b97d7d22;
+}
+
+.event-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.event-card h3 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--darkpink);
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.event-card p {
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* Countdown */
+
+.countdown-section {
+    background: #8e4b61;
+    color: white;
+}
+
+.countdown-section .section-title {
+    color: #ffe6d2;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.time-box {
+    border: 1px solid #eac99b;
+    padding: 20px;
+    min-width: 75px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 28px;
+    color: #ffe4c1;
+    font-family: 'Cormorant Garamond';
+}
+
+.time-box small {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* Gallery */
+
+.gallery {
+    background: #f8e9e9;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 750px;
+    margin: auto;
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border: 5px solid white;
+}
+
+/* Footer */
+
+footer {
+    background: #71394c;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+footer h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: #f6d6bc;
+    font-weight: normal;
+}
+
+footer p {
+    margin-top: 15px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 500px) {
+    .hero-content {
+        padding: 45px 15px;
+    }
+
+    .gallery-grid img {
+        height: 180px;
+    }
+
+    .section-title {
+        font-size: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Opening Screen -->
+
+<div id="opening">
+
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+
+    <div class="opening-content">
+        <p>YOU ARE CORDIALLY INVITED TO</p>
+
+        <h1>Jinal & Meet</h1>
+
+        <p>THE WEDDING CELEBRATION</p>
+
+        <button onclick="openInvitation()">
+            OPEN INVITATION ♡
+        </button>
+    </div>
+
+</div>
+
+<!-- Hero -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-heading">
+            TWO HEARTS · ONE JOURNEY
+        </div>
+
+        <div class="decor">✧ ❀ ✧</div>
+
+        <h1>
+            Jinal
+            <br>
+            <span class="ampersand">&</span>
+            <br>
+            Meet
+        </h1>
+
+        <h2>
+            ARE GETTING MARRIED
+        </h2>
+
+        <div class="decor">❀</div>
+
+        <div class="date">
+            22 · FEBRUARY · 2027
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Invitation -->
+
+<section class="invitation">
+
+    <h2 class="section-title">
+        Together Forever
+    </h2>
+
+    <div class="subtitle">
+        WITH THE BLESSINGS OF OUR FAMILIES
+    </div>
+
+    <p>
+        With immense joy and happiness, we invite you
+        to celebrate the beautiful beginning of a new
+        chapter in our lives.
+
+        <br><br>
+
+        Join us as Jinal and Meet come together
+        to celebrate love, happiness and togetherness.
+
+        Your presence and blessings will make
+        our special moments even more memorable.
+    </p>
+
+</section>
+
+<!-- Events -->
+
+<section class="events">
+
+    <h2 class="section-title">
+        Wedding Celebrations
+    </h2>
+
+    <div class="subtitle">
+        THREE DAYS OF LOVE, JOY & CELEBRATION
+    </div>
+
+    <div class="event-container">
+
+        <div class="event-card">
+
+            <div class="event-icon">🌸</div>
+
+            <h3>Mehendi</h3>
+
+            <p>
+                20 February 2027
+                <br>
+                A day filled with colours,
+                laughter and beautiful mehendi.
+            </p>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-icon">🙏</div>
+
+            <h3>Ganpati</h3>
+
+            <p>
+                21 February 2027
+                <br>
+                Seeking Lord Ganesha's blessings
+                for a beautiful beginning.
+            </p>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-icon">🪷</div>
+
+            <h3>Grahshanti</h3>
+
+            <p>
+                21 February 2027
+                <br>
+                An auspicious ceremony
+                filled with blessings.
+            </p>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-icon">💃</div>
+
+            <h3>Garba Night</h3>
+
+            <p>
+                21 February 2027
+                <br>
+                Let's celebrate with music,
+                dance and endless happiness!
+            </p>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-icon">💍</div>
+
+            <h3>Wedding</h3>
+
+            <p>
+                22 February 2027
+                <br>
+                The beautiful beginning
+                of forever.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Countdown -->
+
+<section class="countdown-section">
+
+    <h2 class="section-title">
+        The Big Day
+    </h2>
+
+    <p>
+        COUNTING DOWN TO JINAL & MEET'S WEDDING
+    </p>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Gallery -->
+
+<section class="gallery">
+
+    <h2 class="section-title">
+        Our Wedding Moments
+    </h2>
+
+    <div class="subtitle">
+        A CELEBRATION OF LOVE
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600"
+             alt="Wedding decoration">
+
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600"
+             alt="Wedding celebration">
+
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600"
+             alt="Wedding table">
+
+        <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600"
+             alt="Wedding flowers">
+
+    </div>
+
+</section>
+
+<!-- Closing -->
+
+<footer>
+
+    <h2>Jinal & Meet</h2>
+
+    <p>
+        TWO SOULS · ONE BEAUTIFUL JOURNEY
+    </p>
+
+    <p>
+        22 FEBRUARY 2027
+    </p>
+
+    <div style="font-size:30px;margin-top:25px;">
+        ♡ ❀ ♡
+    </div>
+
+    <p>
+        WE CAN'T WAIT TO CELEBRATE WITH YOU!
+    </p>
+
+</footer>
+
+<script>
+
+// Open invitation
+
+function openInvitation() {
+
+    document.getElementById("opening")
+        .classList.add("open");
+
+}
+
+// Wedding countdown
+
+const weddingDate = new Date(
+    "February 22, 2027 00:00:00"
+).getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+
+    const difference = weddingDate - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("days").innerHTML = "00";
+        document.getElementById("hours").innerHTML = "00";
+        document.getElementById("minutes").innerHTML = "00";
+        document.getElementById("seconds").innerHTML = "00";
+
+        return;
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (difference % (1000 * 60 * 60))
+        / (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (difference % (1000 * 60)) / 1000
+    );
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
